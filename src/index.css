@@ -1,0 +1,51 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --paper: #f7f1e8;
+  --sand: #efe4d3;
+  --ink: #142236;
+  --bronze: #efb07a;
+  --midnight: #0a1220;
+  --slate: #d5deeb;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at top left, rgba(239, 176, 122, 0.16), transparent 26%),
+    linear-gradient(180deg, #f7f1e8 0%, #f5ede2 100%);
+  color: var(--ink);
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: rgba(239, 176, 122, 0.35);
+  color: var(--midnight);
+}
+
+#root {
+  isolation: isolate;
+}
+
+.section-anchor {
+  scroll-margin-top: 7.5rem;
+}
