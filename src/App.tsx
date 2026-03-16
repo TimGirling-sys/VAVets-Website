@@ -32,7 +32,7 @@ const principles = [
   },
   {
     title: "Custom-built AI model",
-    copy: "This is not a generic assistant with a veterinary wrapper. The model is designed specifically to screen and qualify out-of-hours cases for vets.",
+    copy: "This is not a generic assistant with a veterinary wrapper. The model is designed specifically to screen out-of-hours cases and assess urgency for vets.",
   },
   {
     title: "Safe escalation",
@@ -43,16 +43,16 @@ const principles = [
 const services = [
   {
     title: "Out-of-hours emergency screening",
-    copy: "Answer overnight and weekend calls with a service built to qualify urgency, gather the right facts, and move genuine emergencies forward quickly.",
+    copy: "Answer overnight and weekend calls with a service built to assess urgency, gather the right facts, and move genuine emergencies forward quickly.",
     bullets: [
       "Collects presenting complaint and key risk markers",
-      "Separates likely emergencies from lower-urgency cases",
+      "Directs urgent cases to the vet where appropriate",
       "Creates structured summaries for the on-call team",
     ],
     icon: Phone,
   },
   {
-    title: "Veterinary-specific qualification logic",
+    title: "Veterinary-specific assessment logic",
     copy: "Screening flows are designed around veterinary realities, from breathing changes and toxin exposure to post-op concerns and worsening symptoms.",
     bullets: [
       "Practice-specific emergency thresholds",
@@ -63,7 +63,7 @@ const services = [
   },
   {
     title: "A calmer overnight handoff",
-    copy: "Your clinicians get the qualified picture before they pick up: what happened, when it started, what red flags were present, and how urgent it looks.",
+    copy: "Your clinicians get the picture before they pick up: what happened, when it started, what red flags were present, and how urgent the case appears.",
     bullets: [
       "Clear, clinician-ready call summaries",
       "Faster escalation when urgency is high",
@@ -82,7 +82,7 @@ const testimonials = [
   },
   {
     quote:
-      "What impressed us most was the quality of the qualification. It is not just answering calls, it is screening properly and handing over something useful.",
+      "What impressed us most was the quality of the assessment. It is not just answering calls, it is screening properly and handing over something useful.",
     name: "Lead Veterinary Nurse",
     business: "Referral centre, Leeds",
   },
@@ -241,15 +241,14 @@ function App() {
               <div>
                 <SectionHeading
                   eyebrow="Who we are"
-                  title="A specialist out-of-hours service built around veterinary emergency conversations."
-                  copy="VetVA exists to help practices handle overnight and weekend demand with safer screening, better qualification, and a more consistent first response."
+                  title="No two practices are the same, so every out-of-hours workflow is tailored to yours."
+                  copy="Some cases may be directed to the vet as quickly and efficiently as possible. Others may need further details taken first in order to assess just how urgent the case really is."
                 />
                 <p className="mt-8 max-w-2xl text-lg leading-8 text-ink/72">
-                  The product focuses on a very specific job: taking out-of-hours
-                  enquiries, screening for emergency indicators, qualifying
-                  urgency, and passing the right information to the right human.
-                  That focus is what makes the experience feel domain-aware
-                  rather than generic.
+                  That is why VetVA is shaped around your own on-call setup,
+                  protocols, and escalation preferences. The service is designed
+                  to handle calls in the way your practice wants them handled,
+                  rather than forcing every clinic into the same model.
                 </p>
                 <div className="mt-10 grid gap-4 md:grid-cols-3">
                   {principles.map((principle) => (
@@ -279,7 +278,7 @@ function App() {
                 />
                 <div className="animate-float absolute right-0 top-48 w-[54%] rounded-[30px] border border-white/65 bg-white p-6 shadow-panel">
                   <span className="text-xs font-semibold uppercase tracking-[0.28em] text-ink/45">
-                    Emergency qualification
+                    Emergency assessment
                   </span>
                   <p className="mt-4 font-display text-4xl text-ink">97%</p>
                   <p className="mt-2 text-sm leading-7 text-ink/68">
@@ -305,8 +304,8 @@ function App() {
             <div className="mx-auto max-w-6xl">
               <SectionHeading
                 eyebrow="What we do"
-                title="We screen and qualify out-of-hours emergencies for veterinary teams."
-                copy="Every workflow is designed to identify urgency, collect the right detail, and hand cases over with enough context for the next clinical decision."
+                title="We screen out-of-hours emergencies and assess what happens next."
+                copy="Some calls should go direct to the vet quickly. Others need a little more detail first so the case can be assessed properly and handed over with context."
                 inverse
               />
               <div className="mt-12 grid gap-6 lg:grid-cols-3">
@@ -353,7 +352,7 @@ function App() {
               <SectionHeading
                 eyebrow="What our clients say"
                 title="Designed to sound reassuring to owners and genuinely useful to on-call teams."
-                copy="The value is not just availability. It is better-quality qualification, safer escalation, and a more dependable out-of-hours experience."
+                copy="The value is not just availability. It is better-quality assessment, safer escalation, and a more dependable out-of-hours experience."
               />
               <div className="mt-12 grid gap-6 lg:grid-cols-3">
                 {testimonials.map((testimonial) => (
@@ -387,7 +386,7 @@ function App() {
               <SectionHeading
                 eyebrow="Try it out"
                 title="Switch between out-of-hours scenarios and see how the screening flow behaves."
-                copy="This preview is centered on emergency qualification: the questions asked, the detail captured, and the handoff the on-call team receives."
+                copy="This preview is centered on emergency assessment: the questions asked, the detail captured, and the handoff the on-call team receives."
               />
               <div className="mt-12">
                 <TryItOut />
@@ -410,7 +409,7 @@ function App() {
                 <p className="mt-6 max-w-xl text-lg leading-8 text-white/72">
                   We’ll map the service around your on-call setup, emergency
                   thresholds, and the kinds of overnight enquiries you want the
-                  model to screen and qualify first.
+                  model to screen and assess first.
                 </p>
 
                 <div className="mt-10 space-y-4">
@@ -453,7 +452,7 @@ function App() {
                   {[
                     "Your current out-of-hours caseload",
                     "The emergency indicators that must trigger escalation",
-                    "How your clinicians want cases qualified",
+                    "How your clinicians want cases assessed",
                     "How handoff notes should reach the on-call team",
                   ].map((item) => (
                     <div
@@ -494,7 +493,7 @@ function App() {
               <div>
                 <p className="font-display text-2xl text-ink">VetVA</p>
                 <p className="mt-2 text-sm text-ink/62">
-                  Out-of-hours emergency qualification for vets.
+                  Out-of-hours emergency assessment for vets.
                 </p>
               </div>
               <div className="flex flex-wrap gap-4 text-sm text-ink/65">
@@ -504,7 +503,9 @@ function App() {
                   </a>
                 ))}
               </div>
-              <p className="text-sm text-ink/55">© 2026 VetVA. All rights reserved.</p>
+              <p className="text-sm text-ink/55">
+                © 2026 VetVA. All rights reserved. Created by norwood.digital
+              </p>
             </div>
           </footer>
           </div>

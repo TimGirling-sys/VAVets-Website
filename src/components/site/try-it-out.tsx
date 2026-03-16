@@ -56,7 +56,7 @@ const scenarios: Scenario[] = [
   {
     id: "toxin",
     label: "Toxin risk",
-    title: "Qualify a possible toxin ingestion out of hours.",
+    title: "Assess a possible toxin ingestion out of hours.",
     summary:
       "The screening flow captures what may have been ingested, when it happened, and what symptoms are already showing before escalating appropriately.",
     outcome: "Result: less guesswork for clinicians and a clearer sense of urgency from the first callback.",
@@ -90,7 +90,7 @@ const scenarios: Scenario[] = [
     label: "Post-op",
     title: "Handle an out-of-hours post-operative concern.",
     summary:
-      "The model qualifies pain, bleeding, wound changes, eating, and behaviour so the clinical team receives a cleaner overnight picture.",
+      "The model assesses pain, bleeding, wound changes, eating, and behaviour so the clinical team receives a cleaner overnight picture.",
     outcome: "Result: more consistent post-op screening and safer escalation when recovery looks off-track.",
     highlights: [
       "Captures pain level, wound status, and timeline",
@@ -188,7 +188,7 @@ export function TryItOut() {
         <div className="mt-6 rounded-[28px] border border-white/10 bg-white/5 p-5">
           <div className="flex items-center gap-3 text-sm text-white/65">
             <Sparkles className="h-4 w-4 text-bronze" />
-            Out-of-hours screening tuned for veterinary emergency qualification
+            Out-of-hours screening tuned for veterinary emergency assessment
           </div>
           <div className="mt-6 space-y-4">
             {activeScenario.transcript.map((line, index) => (
