@@ -5,10 +5,12 @@ import {
   Clock3,
   Mail,
   MapPin,
+  Menu,
   MessageSquare,
   Phone,
   Quote,
   Shield,
+  X,
 } from "lucide-react";
 
 import { SectionHeading } from "@/components/site/section-heading";
@@ -118,6 +120,7 @@ const contactWays = [
 function App() {
   const [showSiteChrome, setShowSiteChrome] = useState(false);
   const [heroWordIndex, setHeroWordIndex] = useState(0);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   useEffect(() => {
     const syncSiteChrome = () => {
@@ -150,6 +153,26 @@ function App() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!showSiteChrome) {
+      setMobileNavOpen(false);
+    }
+  }, [showSiteChrome]);
+
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 768) {
+        setMobileNavOpen(false);
+      }
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+    };
+  }, []);
+
   return (
     <div className="bg-paper text-ink">
       <header
@@ -160,35 +183,81 @@ function App() {
             : "-translate-y-6 pointer-events-none opacity-0",
         ].join(" ")}
       >
-        <div className="mx-auto mt-4 flex w-[min(1120px,calc(100%-1.5rem))] flex-wrap items-center justify-between gap-4 rounded-full border border-white/15 bg-midnight/65 px-5 py-3 text-white shadow-glow backdrop-blur-xl md:px-7">
-          <a href="#top" className="flex items-center gap-3">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-sm font-bold tracking-[0.2em] text-bronze">
-              VV
-            </span>
-            <span className="font-display text-base tracking-[0.18em] text-white/90 uppercase">
-              VetVA
-            </span>
-          </a>
+        <div className="mx-auto mt-4 w-[min(1120px,calc(100%-1.5rem))]">
+          <div className="flex items-center justify-between gap-4 rounded-full border border-white/15 bg-midnight/65 px-5 py-3 text-white shadow-glow backdrop-blur-xl md:px-7">
+            <a href="#top" className="flex items-center gap-3">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-sm font-bold tracking-[0.2em] text-bronze">
+                VV
+              </span>
+              <span className="font-display text-base tracking-[0.18em] text-white/90 uppercase">
+                VetVA
+              </span>
+            </a>
 
-          <nav className="flex flex-1 flex-wrap items-center justify-center gap-2 text-sm text-white/72">
-            {navItems.map((item) => (
+            <nav className="hidden flex-1 items-center justify-center gap-2 text-sm text-white/72 md:flex">
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="rounded-full px-3 py-2 transition hover:bg-white/10 hover:text-white"
+                >
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-3">
               <a
-                key={item.href}
-                href={item.href}
-                className="rounded-full px-3 py-2 transition hover:bg-white/10 hover:text-white"
+                href="#contact-us"
+                className="hidden items-center gap-2 rounded-full bg-bronze px-4 py-2.5 text-sm font-semibold text-midnight transition hover:bg-[#f2c297] md:inline-flex"
               >
-                {item.label}
+                Book a demo
+                <ArrowRight className="h-4 w-4" />
               </a>
-            ))}
-          </nav>
 
-          <a
-            href="#contact-us"
-            className="inline-flex items-center gap-2 rounded-full bg-bronze px-4 py-2.5 text-sm font-semibold text-midnight transition hover:bg-[#f2c297]"
+              <button
+                type="button"
+                aria-expanded={mobileNavOpen}
+                aria-controls="mobile-nav"
+                aria-label={mobileNavOpen ? "Close navigation menu" : "Open navigation menu"}
+                onClick={() => setMobileNavOpen((current) => !current)}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/8 text-white transition hover:bg-white/14 md:hidden"
+              >
+                {mobileNavOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="mobile-nav"
+            className={[
+              "overflow-hidden rounded-[28px] border border-white/15 bg-midnight/90 shadow-glow backdrop-blur-xl transition-all duration-300 md:hidden",
+              mobileNavOpen
+                ? "mt-3 max-h-[420px] opacity-100"
+                : "pointer-events-none mt-0 max-h-0 opacity-0",
+            ].join(" ")}
           >
-            Book a demo
-            <ArrowRight className="h-4 w-4" />
-          </a>
+            <nav className="flex flex-col gap-1 p-3 text-sm text-white/80">
+              {navItems.map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileNavOpen(false)}
+                  className="rounded-2xl px-4 py-3 transition hover:bg-white/10 hover:text-white"
+                >
+                  {item.label}
+                </a>
+              ))}
+              <a
+                href="#contact-us"
+                onClick={() => setMobileNavOpen(false)}
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-2xl bg-bronze px-4 py-3 text-sm font-semibold text-midnight transition hover:bg-[#f2c297]"
+              >
+                Book a demo
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </nav>
+          </div>
         </div>
       </header>
 
